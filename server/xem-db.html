@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xem database</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f4fbfc;color:#33264d}
+h1{margin:0 0 4px;font-size:24px}p{margin:0 0 16px;color:#675b82}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,input{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid #cfdfe3;background:#fff;color:inherit}
+button{cursor:pointer}button[aria-pressed=true]{background:#9ae0e8;font-weight:700}input{flex:1;min-width:200px}
+.box{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #dbe8eb}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e7f0f2}th{background:#e6f7fa;white-space:nowrap}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;font:13px/1.45 Consolas,monospace}td:not(:last-child){word-break:break-word;min-width:110px}
+</style></head><body>
+<h1>Xem database</h1><p id="info" role="status">Đang tải…</p>
+<div class="bar"><span id="tabs" class="bar" style="margin:0"></span><input id="q" type="search" placeholder="Tìm trong bảng, ví dụ: BéNA" aria-label="Tìm trong bảng"><button id="re">Tải lại</button></div>
+<div class="box"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<script>
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const TABLES={documents:'Hồ sơ, sổ tay, nhật ký (documents)',app_state:'Trạng thái đang học (app_state)'};
+let table='documents',rows=[];
+const pretty=v=>{if(typeof v==='string')try{v=JSON.parse(v)}catch{return v}return JSON.stringify(v,(k,x)=>k==='pin'&&x?'(đã đặt, ẩn)':x,2)};
+const draw=()=>{const q=$('q').value.toLowerCase(),cols=rows[0]?Object.keys(rows[0]):[];
+ const list=rows.map(r=>cols.map(c=>c==='updated_at'?new Date(r[c]).toLocaleString('vi-VN'):c==='data'||c==='value'?pretty(r[c]):r[c])).filter(r=>!q||r.join(' ').toLowerCase().includes(q));
+ $('head').replaceChildren(...cols.map(c=>el('th',c)));
+ $('body').replaceChildren(...list.map(r=>{const tr=el('tr');r.forEach((v,i)=>{const td=el('td');td.append(['data','value'].includes(cols[i])?el('pre',v):v);tr.append(td)});return tr}));
+ $('info').textContent=`Bảng ${table}: ${list.length} / ${rows.length} dòng (tối đa 1.000 dòng mới nhất). Trang này chỉ để xem, không sửa được.`};
+const load=async()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.t===table);
+ try{const r=await fetch('/api/tables/'+table);if(!r.ok)throw 0;rows=await r.json();draw()}catch{$('info').textContent='Không đọc được database. App có đang chạy không?'}};
+$('tabs').append(...Object.entries(TABLES).map(([t,n])=>{const b=el('button',n);b.dataset.t=t;b.onclick=()=>{table=t;load()};return b}));
+$('q').oninput=draw;$('re').onclick=load;load();
+</script></body></html>

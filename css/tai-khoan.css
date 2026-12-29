@@ -1,0 +1,7 @@
+/* ---------- đăng nhập (bản trên web) ---------- */
+#dang-nhap{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;place-items:center;padding:16px;background:#d9f3f7}
+#dang-nhap form{width:min(400px,100%);background:#fff;border-radius:24px;padding:28px;display:grid;gap:10px;color:#33264d}
+#dang-nhap h1{margin:0;font-size:28px}#dang-nhap h2{margin:0 0 6px;font-size:18px}
+#dang-nhap label{font-weight:700}#dang-nhap input{width:100%;box-sizing:border-box}
+#dang-nhap .dn-msg{margin:0;min-height:1.5em}#dang-nhap .dn-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.canh-bao{position:relative;z-index:70;background:#ffe7a3;color:#33264d;padding:10px 16px;text-align:center;font-weight:700}
