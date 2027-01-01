@@ -13,7 +13,7 @@ const setCur=(k,id)=>{S.tp[S.lv+k]=id;save();render()};
 const keep=(o,k,v)=>{delete o[k];o[k]=v;for(const x of Object.keys(o).slice(0,-30))if(x!==k)delete o[x]};
 /* Tiến độ theo chủ đề: tên kèm số đã học trong thanh chọn, và thanh ngang cho phần đang chọn */
 /* Ba trạng thái: done = xong hết, mid = đang học, new = chưa bắt đầu. Có cả ký hiệu lẫn màu, vì danh sách chọn trên điện thoại không hiện màu nền */
-const MARK={done:'✅ ',mid:'🟡 ',new:'⚪ '},stOf=(n,m,some)=>n&&n===m?'done':n||some?'mid':'new';
+const MARK={done:'✓ ',mid:'◐ ',new:''},stOf=(n,m,some)=>n&&n===m?'done':n||some?'mid':'new';
 /* Bài đang dở của từng phần; S.begun nhớ bài học, hội thoại đã bắt đầu mà chưa xong, kể cả khi chuyển sang bài khác */
 const begun=(k,x)=>k==='w'?!!(S.drafts[x.id]||'').trim():k==='s'?!!S.talk[x.id]?.text:!!S.begun?.[x.id];
 const noteBegun=()=>{const b=S.begun||={},l=S.les,c=S.chat;if(l?.id&&(l.step>0||l.d>0))b[l.id]=1;if(c?.sid&&c.turns?.some(t=>t.who==='me'))b[c.sid]=1};

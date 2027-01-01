@@ -63,10 +63,10 @@ window.mayChu={web,use:async n=>dv[n]||null};
 if(web){
  /* ended: chặn app ghi lại dữ liệu cũ vào trình duyệt trong lúc trang tải lại */
  kho.onGone(()=>{ended=true;location.reload()});
- const b=document.createElement('button');b.type='button';b.id='dang-xuat';b.textContent='Đăng xuất';b.title=kho.email;
+ const b=document.createElement('button');b.type='button';b.id='dang-xuat';b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/></svg><span>Đăng xuất</span>';b.setAttribute('aria-label','Đăng xuất');b.title='Đăng xuất '+kho.email;
  b.onclick=async()=>{b.disabled=true;for(let i=0;i<15&&(i<2||dirty.size||busy);i++)await new Promise(r=>setTimeout(r,300));
   if(dirty.size&&!confirm('Một phần bài vừa làm chưa gửi được lên mạng và sẽ mất nếu đăng xuất. Vẫn đăng xuất?')){b.disabled=false;return}
   ended=true;await kho.out();wipe();localStorage.removeItem(OWNER);location.reload()};
- document.getElementById('pf').after(b)}
+ document.getElementById('vc').after(b)}
 chay();
 })();
